@@ -94,3 +94,15 @@ if (resetFormBtn) {
   });
 }
   
+
+
+/* ── Scale live-preview iframes to fit their card ── */
+function fitCardFrames() {
+  document.querySelectorAll('.card-frame').forEach(f => {
+    const w = f.parentElement.clientWidth;
+    if (w) f.style.transform = 'scale(' + (w / 1280) + ')';
+  });
+}
+window.addEventListener('resize', fitCardFrames);
+window.addEventListener('load', fitCardFrames);
+fitCardFrames();
