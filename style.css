@@ -919,3 +919,8 @@
 /* ── Live preview thumbnails ── */
 .card-img-wrap{background:#0e0e18}
 .card-frame{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;pointer-events:none;transform-origin:0 0;transform:scale(.25);background:#fff}
+
+/* ── Contact links: even grid ── */
+.contact-links{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.contact-link{justify-content:center;white-space:nowrap}
+@media (min-width:700px){.contact-links{grid-template-columns:repeat(4,1fr)}}
