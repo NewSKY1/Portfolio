@@ -93,3 +93,32 @@ if (resetFormBtn) {
     form.style.display = 'block'; // or 'flex' depending on your CSS layout
   });
 }
+
+/* ── Tap-to-load live previews (one at a time keeps phones fast) ── */
+function closeLivePreviews() {
+  document.querySelectorAll('.card-live').forEach(l => {
+    l.previousElementSibling.hidden = false;
+    l.remove();
+  });
+}
+document.querySelectorAll('button.card-art[data-preview]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    closeLivePreviews();
+    const live = document.createElement('div');
+    live.className = 'card-live';
+    const frame = document.createElement('iframe');
+    frame.src = btn.dataset.preview;
+    frame.title = btn.getAttribute('aria-label');
+    frame.setAttribute('scrolling', 'no');
+    frame.tabIndex = -1;
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'card-live-close';
+    close.setAttribute('aria-label', 'Close preview');
+    close.textContent = '\u2715';
+    close.addEventListener('click', closeLivePreviews);
+    live.append(frame, close);
+    btn.hidden = true;
+    btn.after(live);
+  });
+});
